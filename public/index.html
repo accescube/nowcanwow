@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Now Can Wow</title>
+<meta name="description" content="Post a photo of a damaged street in India (Now), an AI vision of it fixed (Can), and the real repaired photo (Wow).">
+<meta property="og:title" content="Now Can Wow">
+<meta property="og:description" content="India's streets as they are, as they could be, and as they become.">
+<meta name="theme-color" content="#18201d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 10'%3E%3Ccircle cx='5' cy='5' r='4.5' fill='%23c8411b'/%3E%3Ccircle cx='15' cy='5' r='4.5' fill='%231f5fa8'/%3E%3Ccircle cx='25' cy='5' r='4.5' fill='%2313804b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Hind:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a street-poster hero with the three-word thesis, then a feed of "spots" — each a row of three panels (Now | Can | Wow) that fill in over time. */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --ink:#18201d; --muted:#5d6762; --line:#d9dfdb;
+  --now:#c8411b; --now-soft:#fbe6dd;
+  --can:#1f5fa8; --can-soft:#e1ecf8;
+  --wow:#13804b; --wow-soft:#dcf2e5;
+  --saffron:#f29a1d;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Hind",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111614; --surface:#1a201d; --ink:#eef2ef; --muted:#9aa59f; --line:#2c3531;
+  --now:#ff7a52; --now-soft:#3a1f16; --can:#6aa7ef; --can-soft:#16263a; --wow:#45c886; --wow-soft:#143224; --saffron:#ffb347; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.01em}
+.logo .dots{display:flex;gap:3px}.logo .dots i{width:10px;height:10px;border-radius:50%;display:block}
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:600;cursor:pointer;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;gap:8px}
+.btn:hover{opacity:.9}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{padding:7px 14px;font-size:14px}
+
+.hero{padding-block:28px 40px}
+.flag{height:6px;display:flex;border-radius:3px;overflow:hidden;width:120px;margin-bottom:22px}
+.flag i{flex:1}
+.hero h1{font-size:clamp(44px,9vw,104px);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{display:inline-block}
+.hero h1 .n{color:var(--now)}.hero h1 .c{color:var(--can)}.hero h1 .w{color:var(--wow)}
+.hindi{font-size:20px;color:var(--muted);margin-top:10px;font-weight:500}
+.lede{max-width:60ch;font-size:19px;margin:18px 0 26px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.step{border-radius:14px;padding:18px;background:var(--surface);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
+.step .tag{font-family:var(--display);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.step.now{border-top:6px solid var(--now)}.step.now .tag{color:var(--now)}
+.step.can{border-top:6px solid var(--can)}.step.can .tag{color:var(--can)}
+.step.wow{border-top:6px solid var(--wow)}.step.wow .tag{color:var(--wow)}
+
+.feedhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;padding-block:20px 14px;border-top:1.5px solid var(--line)}
+.feedhead h2{font-size:26px}
+.counts{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums;margin-top:4px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:500;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters input{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px;width:180px;max-width:100%}
+.feed{display:flex;flex-direction:column;gap:22px;padding-block:6px 60px}
+.spot{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.spot-h{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;padding:14px 18px}
+.spot-h h3{font-family:var(--body);font-weight:700;font-size:19px;min-width:0}
+.meta{color:var(--muted);font-size:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.pill.s-now{background:var(--now-soft);color:var(--now)}.pill.s-can{background:var(--can-soft);color:var(--can)}.pill.s-wow{background:var(--wow-soft);color:var(--wow)}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line)}
+.panel{background:var(--surface);position:relative;min-width:0}
+.panel .lbl{position:absolute;top:10px;left:10px;z-index:1;font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:6px;color:#fff}
+.panel.now .lbl{background:var(--now)}.panel.can .lbl{background:var(--can)}.panel.wow .lbl{background:var(--wow)}
+.panel .ai{position:absolute;top:10px;right:10px;z-index:1;font-size:11px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;padding:3px 8px;border-radius:6px}
+.ph{aspect-ratio:4/3;width:100%;max-width:100%;display:block;object-fit:cover;cursor:zoom-in;background:var(--bg)}
+.empty{aspect-ratio:4/3;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;font-size:14px;color:var(--muted)}
+.panel.can .empty{background:repeating-linear-gradient(135deg,var(--can-soft) 0 12px,var(--surface) 12px 24px)}
+.panel.wow .empty{background:repeating-linear-gradient(135deg,var(--wow-soft) 0 12px,var(--surface) 12px 24px)}
+.panel .when{font-size:12px;color:var(--muted);padding:6px 10px}
+.add{border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;color:#fff}
+.panel.can .add{background:var(--can)}.panel.wow .add{background:var(--wow)}
+.note{padding:10px 18px 14px;color:var(--muted);font-size:15px;margin:0}
+.state{border:1.5px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center;color:var(--muted)}
+.state h3{font-family:var(--body);font-weight:700;color:var(--ink);font-size:20px;margin-bottom:6px}
+footer{border-top:1.5px solid var(--line);padding-block:20px;color:var(--muted);font-size:14px}
+
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 32px));background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(10,14,12,.6)}
+.dlg{padding:22px;display:flex;flex-direction:column;gap:14px}
+.dlg h2{font-size:22px}
+.dlg .sub{color:var(--muted);font-size:15px;margin:-6px 0 0}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-weight:600;font-size:14px}
+.field input,.field select,.field textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;cursor:pointer;color:var(--muted);font-size:15px;display:block;position:relative}
+.drop img{max-height:200px;margin:0 auto;border-radius:8px;display:block}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.err{color:var(--now);font-size:14px;margin:0}
+.lb{width:min(1000px,calc(100vw - 32px));background:#000}
+.lb img{display:block;width:100%;max-height:85vh;object-fit:contain}
+.lb .x{position:absolute;top:10px;right:10px}
+
+@media (max-width:720px){
+  .steps{grid-template-columns:1fr}
+  .panels{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .lede{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><span class="dots"><i style="background:var(--now)"></i><i style="background:var(--can)"></i><i style="background:var(--wow)"></i></span>Now Can Wow</div>
+    <button class="btn sm" id="topPost" type="button">+ Post a spot</button>
+  </header>
+
+  <section class="hero">
+    <div class="flag" aria-hidden="true"><i style="background:#ff9933"></i><i style="background:#f4f4f4"></i><i style="background:#138808"></i></div>
+    <h1><span class="n">Now.</span> <span class="c">Can.</span> <span class="w">Wow.</span></h1>
+    <div class="hindi" lang="hi">अभी · हो सकता है · वाह!</div>
+    <p class="lede">Show India's streets as they are, as they could be, and as they become. Post a photo of a pothole, a garbage dump or a flooded lane. Add an AI picture of the fixed version. When it's repaired, upload the real proof.</p>
+    <button class="btn" id="heroPost" type="button">Post a spot near you</button>
+    <div class="steps">
+      <div class="step now"><span class="tag">1 · Now</span><strong>The real photo today</strong><p>Snap the damaged road, broken footpath or open drain exactly as it looks.</p></div>
+      <div class="step can"><span class="tag">2 · Can</span><strong>What it can look like</strong><p>Upload an AI-made image of the same spot, cleaned and repaired.</p></div>
+      <div class="step wow"><span class="tag">3 · Wow</span><strong>Fixed for real</strong><p>Once the work is done, upload a real after photo. Proof that it changed.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="feedhead">
+      <div><h2>Spots across India</h2><div class="counts" id="counts">Loading spots…</div></div>
+      <div class="filters" role="group" aria-label="Filter spots">
+        <button class="chip" data-f="all" aria-pressed="true" type="button">All</button>
+        <button class="chip" data-f="now" aria-pressed="false" type="button">Needs fixing</button>
+        <button class="chip" data-f="can" aria-pressed="false" type="button">Has AI vision</button>
+        <button class="chip" data-f="wow" aria-pressed="false" type="button">Fixed</button>
+        <input id="q" type="search" placeholder="City, state or PIN" aria-label="Search by city, state or PIN">
+      </div>
+    </div>
+    <div class="feed" id="feed">
+      <div class="state"><h3>Loading spots…</h3><p>Fetching the latest posts.</p></div>
+    </div>
+  </section>
+</div>
+<footer><div class="wrap">Now Can Wow · A public record of India's streets. Post only photos you took or AI images you made. Don't show faces or vehicle number plates.</div></footer>
+
+<dialog id="postDlg">
+  <form class="dlg" id="postForm">
+    <h2>Post a spot</h2>
+    <p class="sub">Start with the <b style="color:var(--now)">Now</b> photo. Others can add the Can and Wow later.</p>
+    <label class="drop"><input type="file" id="nowFile" accept="image/*"><span id="nowDropTxt">Tap to choose the Now photo</span></label>
+    <div class="field"><label for="title">What's wrong here?</label><input id="title" maxlength="90" required placeholder="e.g. Deep pothole outside the bus stand"></div>
+    <div class="row2">
+      <div class="field"><label for="cat">Type</label><select id="cat">
+        <option>Pothole / damaged road</option><option>Garbage dump</option><option>Waterlogging</option><option>Broken footpath</option><option>Open drain / manhole</option><option>Streetlight not working</option><option>Encroachment</option><option>Other</option></select></div>
+      <div class="field"><label for="pin">PIN code</label><input id="pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="560034"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="city">Area / city</label><input id="city" maxlength="60" required placeholder="Koramangala, Bengaluru"></div>
+      <div class="field"><label for="st">State / UT</label><select id="st"></select></div>
+    </div>
+    <div class="field"><label for="note">Details (optional)</label><textarea id="note" rows="2" maxlength="300" placeholder="How long has it been like this? Any landmark?"></textarea></div>
+    <p class="err" id="postErr" hidden></p>
+    <div class="actions"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" id="postBtn" type="submit">Post spot</button></div>
+  </form>
+</dialog>
+
+<dialog id="addDlg">
+  <form class="dlg" id="addForm">
+    <h2 id="addTitle">Add photo</h2>
+    <p class="sub" id="addSub"></p>
+    <label class="drop"><input type="file" id="addFile" accept="image/*"><span id="addDropTxt">Tap to choose an image</span></label>
+    <p class="err" id="addErr" hidden></p>
+    <div class="actions"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" id="addBtn" type="submit">Upload</button></div>
+  </form>
+</dialog>
+
+<dialog id="lbDlg" class="lb"><img id="lbImg" alt=""><button class="btn sm x" type="button" data-close>Close</button></dialog>
+
+<script>
+(function(){
+const STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
+const $=s=>document.querySelector(s);
+const stSel=$("#st");STATES.forEach(s=>{const o=document.createElement("option");o.textContent=s;stSel.appendChild(o)});
+
+let posts=[],filter="all",q="",loadFailed=false;
+
+function stage(p){return p.wow?"wow":p.can?"can":"now"}
+function ago(t){if(!t)return"";const d=(Date.now()-t)/1000;
+  if(d<60)return"just now";if(d<3600)return Math.floor(d/60)+" min ago";if(d<86400)return Math.floor(d/3600)+" h ago";
+  return new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function el(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){if(k==="class")e.className=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}
+  kids.flat().forEach(c=>c!=null&&e.append(c));return e}
+
+function render(){
+  const feed=$("#feed");feed.textContent="";
+  if(loadFailed){$("#counts").textContent="";feed.append(el("div",{class:"state"},el("h3",{},"Couldn't load spots"),el("p",{},"Check your connection and reload the page.")));return}
+  const n={now:0,can:0,wow:0};posts.forEach(p=>n[stage(p)]++);
+  $("#counts").textContent=posts.length?`${posts.length} spots · ${n.now+n.can} waiting · ${n.wow} fixed`:"No spots yet";
+  const ql=q.trim().toLowerCase();
+  const list=posts.filter(p=>{
+    if(filter==="now"&&p.wow)return false;
+    if(filter==="can"&&!p.can)return false;
+    if(filter==="wow"&&!p.wow)return false;
+    if(ql&&![p.city,p.state,p.pin,p.title].join(" ").toLowerCase().includes(ql))return false;
+    return true});
+  if(!posts.length){feed.append(el("div",{class:"state"},el("h3",{},"No spots posted yet"),el("p",{},"Be the first. Post a Now photo of a damaged street near you."),el("button",{class:"btn",type:"button",onclick:openPost},"Post the first spot")));return}
+  if(!list.length){feed.append(el("div",{class:"state"},el("h3",{},"No spots match"),el("p",{},"Try another filter or search.")));return}
+  list.forEach(p=>feed.append(card(p)));
+}
+function panel(p,kind){
+  const slot=p[kind];const labels={now:"Now",can:"Can",wow:"Wow"};
+  const box=el("div",{class:"panel "+kind},el("span",{class:"lbl"},labels[kind]));
+  if(slot&&slot.img){
+    if(kind==="can")box.append(el("span",{class:"ai"},"AI image"));
+    const img=el("img",{class:"ph",src:slot.img,alt:labels[kind]+" photo: "+(p.title||""),loading:"lazy"});
+    img.addEventListener("click",()=>{$("#lbImg").src=img.src;$("#lbImg").alt=img.alt;$("#lbDlg").showModal()});
+    img.addEventListener("error",()=>{img.replaceWith(el("div",{class:"empty"},"Photo not available"))},{once:true});
+    box.append(img,el("div",{class:"when"},"Added "+ago(slot.at)));
+  }else{
+    const txt=kind==="can"?"No AI vision yet. How could this spot look?":"Not fixed yet. Repaired? Upload the after photo.";
+    box.append(el("div",{class:"empty"},txt,
+      el("button",{class:"add",type:"button",onclick:()=>openAdd(p,kind)},kind==="can"?"+ Add AI image":"+ Add fixed photo")));
+  }
+  return box;
+}
+function card(p){
+  const s=stage(p);const pillTxt={now:"Needs fixing",can:"Vision added",wow:"Fixed"}[s];
+  return el("article",{class:"spot",id:"spot-"+p.id},
+    el("div",{class:"spot-h"},el("h3",{},p.title||"Untitled spot"),
+      el("div",{class:"meta"},el("span",{class:"pill s-"+s},pillTxt),el("span",{},[p.city,p.state].filter(Boolean).join(", ")+(p.pin?" · "+p.pin:"")),el("span",{},p.cat||""),el("span",{},ago(p.createdAt)))),
+    el("div",{class:"panels"},panel(p,"now"),panel(p,"can"),panel(p,"wow")),
+    p.note?el("p",{class:"note"},p.note):null);
+}
+
+/* image compression: keeps uploads light on Indian mobile data */
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const max=1600,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+    const cv=document.createElement("canvas");cv.width=Math.round(img.naturalWidth*sc);cv.height=Math.round(img.naturalHeight*sc);
+    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+    return await new Promise(r=>cv.toBlob(b=>r(b||file),"image/jpeg",0.82));
+  }catch(e){return file}finally{URL.revokeObjectURL(url)}
+}
+function preview(input,txtEl,def){
+  input.addEventListener("change",()=>{const f=input.files[0];txtEl.textContent="";
+    if(!f){txtEl.textContent=def;return}
+    const im=new Image();im.src=URL.createObjectURL(f);im.alt="Selected photo";txtEl.append(im)});
+}
+preview($("#nowFile"),$("#nowDropTxt"),"Tap to choose the Now photo");preview($("#addFile"),$("#addDropTxt"),"Tap to choose an image");
+
+async function api(url,opts){
+  let r;
+  try{r=await fetch(url,opts)}catch(e){throw new Error("No connection. Check your internet and try again.")}
+  let data={};try{data=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(data.error||"Upload failed. Try again.");
+  return data;
+}
+function upsert(p){const i=posts.findIndex(x=>x.id===p.id);if(i>=0)posts[i]=p;else posts.unshift(p);render()}
+
+function openPost(){$("#postForm").reset();$("#nowDropTxt").textContent="Tap to choose the Now photo";$("#postErr").hidden=true;$("#postDlg").showModal()}
+$("#topPost").addEventListener("click",openPost);$("#heroPost").addEventListener("click",openPost);
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+
+$("#postForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();const err=$("#postErr");err.hidden=true;
+  const f=$("#nowFile").files[0];
+  if(!f){err.textContent="Choose the Now photo first.";err.hidden=false;return}
+  const title=$("#title").value.trim(),city=$("#city").value.trim(),pin=$("#pin").value.trim();
+  if(!title||!city){err.textContent="Add what's wrong and the area or city.";err.hidden=false;return}
+  if(pin&&!/^\d{6}$/.test(pin)){err.textContent="PIN code must be 6 digits.";err.hidden=false;return}
+  const btn=$("#postBtn");btn.disabled=true;btn.textContent="Posting…";
+  try{
+    const fd=new FormData();fd.append("image",await shrink(f),"now.jpg");
+    fd.append("title",title);fd.append("city",city);fd.append("pin",pin);
+    fd.append("state",$("#st").value);fd.append("cat",$("#cat").value);fd.append("note",$("#note").value.trim());
+    const {post}=await api("/api/posts",{method:"POST",body:fd});
+    upsert(post);$("#postDlg").close();
+  }catch(e){err.textContent=e.message;err.hidden=false}
+  finally{btn.disabled=false;btn.textContent="Post spot"}
+});
+
+let addTarget=null;
+function openAdd(p,kind){addTarget={id:p.id,kind};$("#addForm").reset();$("#addDropTxt").textContent="Tap to choose an image";$("#addErr").hidden=true;
+  $("#addTitle").textContent=kind==="can"?"Add the AI vision":"Add the fixed photo";
+  $("#addSub").textContent=kind==="can"?"Upload an AI-made image showing how \""+p.title+"\" could look once repaired.":"Upload a real photo of \""+p.title+"\" after the repair. Same angle as the Now photo works best.";
+  $("#addDlg").showModal()}
+$("#addForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();const err=$("#addErr");err.hidden=true;const f=$("#addFile").files[0];
+  if(!f){err.textContent="Choose an image first.";err.hidden=false;return}
+  const btn=$("#addBtn");btn.disabled=true;btn.textContent="Uploading…";
+  try{const fd=new FormData();fd.append("slot",addTarget.kind);fd.append("image",await shrink(f),addTarget.kind+".jpg");
+    const {post}=await api("/api/posts/"+encodeURIComponent(addTarget.id),{method:"POST",body:fd});
+    upsert(post);$("#addDlg").close();
+  }catch(e){err.textContent=e.message;err.hidden=false}
+  finally{btn.disabled=false;btn.textContent="Upload"}
+});
+
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
+$("#q").addEventListener("input",e=>{q=e.target.value;render()});
+
+api("/api/posts").then(d=>{posts=d.posts||[];render()}).catch(()=>{loadFailed=true;render()});
+})();
+</script>
+</body>
+</html>
