@@ -5,11 +5,11 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "nowcanwow"
-database_id = "4cd538f3-4630-4d9e-83f1-f1aa13a50243"
+database_id = "00b76b34-d080-449b-9fc6-ba61fc183aec"
 
 [[kv_namespaces]]
 binding = "IMAGES"
-id = "40c4427c5a0c473f9c2d7aa4ead0240d"
+id = "313f3e10ef284cfb8c0431230c00e298"
 
 # Set ADMIN_KEY as an encrypted secret in the Pages dashboard (Settings > Variables and Secrets)
 # to enable removing posts via DELETE /api/posts/:id with header "x-admin-key".
